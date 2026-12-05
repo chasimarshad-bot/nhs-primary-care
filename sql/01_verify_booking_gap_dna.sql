@@ -1,0 +1,24 @@
+-- Independent SQL cross-verification of August 2026 DNA rates by booking gap
+-- Rule: always SUM(COUNT_OF_APPOINTMENTS), never COUNT(*)
+SELECT
+    TIME_BETWEEN_BOOK_AND_APPT,
+    SUM(CASE WHEN APPT_STATUS = 'Attended' THEN COUNT_OF_APPOINTMENTS ELSE 0 END) AS Attended,
+    SUM(CASE WHEN APPT_STATUS = 'DNA'      THEN COUNT_OF_APPOINTMENTS ELSE 0 END) AS DNA,
+    SUM(CASE WHEN APPT_STATUS = 'Unknown'  THEN COUNT_OF_APPOINTMENTS ELSE 0 END) AS Unknown,
+    SUM(COUNT_OF_APPOINTMENTS) AS Total_Appointments,
+    ROUND(
+        100.0 * SUM(CASE WHEN APPT_STATUS = 'DNA' THEN COUNT_OF_APPOINTMENTS ELSE 0 END)
+        / NULLIF(
+            SUM(CASE WHEN APPT_STATUS IN ('Attended', 'DNA') THEN COUNT_OF_APPOINTMENTS ELSE 0 END),
+            0
+        ),
+        2
+    ) AS DNA_rate_known_pct,
+    ROUND(
+        100.0 * SUM(CASE WHEN APPT_STATUS = 'DNA' THEN COUNT_OF_APPOINTMENTS ELSE 0 END)
+        / NULLIF(SUM(COUNT_OF_APPOINTMENTS), 0),
+        2
+    ) AS DNA_rate_all_pct
+FROM appointments_aug_2026
+GROUP BY TIME_BETWEEN_BOOK_AND_APPT
+ORDER BY DNA_rate_known_pct DESC;

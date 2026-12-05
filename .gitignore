@@ -1,0 +1,22 @@
+# Source data: keep local; do not commit raw or processed datasets
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# Editor and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Regenerable report images
+reports/figures/*
+!reports/figures/.gitkeep
