@@ -1,13 +1,19 @@
-# Source data: keep local; do not commit raw or processed datasets
+# Source data: keep large raw & cleaned datasets local; track only tiny summary CSVs
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+!data/processed/multi_month_2026_national_summary.csv
+!data/processed/multi_month_2026_by_booking_gap.csv
+!data/processed/multi_month_2026_gap_by_mode.csv
+!data/processed/aug_2026_by_mode.csv
+!data/processed/aug_2026_by_hcp.csv
 
 # Python
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+.pytest_cache/
 .venv/
 venv/
 .env
@@ -17,10 +23,7 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Regenerable report images
-reports/figures/*
-!reports/figures/.gitkeep
-# Regenerable report images
+# Report figures (keep PNGs tracked for README & findings report)
 reports/figures/*
 !reports/figures/.gitkeep
 !reports/figures/*.png
