@@ -26,6 +26,15 @@ Full analysis, caveats, and tables are in [reports/findings_report.md](reports/f
 
 ---
 
+## Documentation
+
+- [Findings Report](reports/findings_report.md) — full evidence-based findings, embedded charts, limitations, and GP practice recommendation
+- [Metric Definitions](docs/metric_definitions.md) — locked primary (`DNA / (Attended + DNA)`) and secondary (`DNA / All`) formulas and NHS caveats
+- [Power BI & Deployment Guide](docs/POWERBI_DEPLOYMENT.md) — Power Query, DAX measures, 3-page layout, and Streamlit Cloud deployment steps
+- [AI Usage & Verification Log](docs/AI_USAGE_AND_VERIFICATION.md) — human-in-the-loop governance and independent verification ledger
+
+---
+
 ## Locked Metrics & Data Quality
 
 - **Primary metric:** `DNA / (Attended + DNA) × 100` (**4.42%** in Aug 2026; `4.37%–4.55%` across all 6 months) — documented in [docs/metric_definitions.md](docs/metric_definitions.md).
@@ -46,6 +55,8 @@ nhs-primary-care/
 │   └── processed/               # Cleaned Aug 2026 CSV + 3 compact multi-month summaries
 ├── docs/
 │   ├── metric_definitions.md    # Locked primary/secondary DNA formulas & caveats
+│   ├── POWERBI_DEPLOYMENT.md    # Power BI & Streamlit Cloud deployment guide
+│   ├── AI_USAGE_AND_VERIFICATION.md  # Governance & independent verification ledger
 │   ├── nhs_primary_care_project_harness.md
 │   └── project_status_and_handover_brief.md
 ├── notebooks/
