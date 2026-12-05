@@ -20,3 +20,7 @@ Thumbs.db
 # Regenerable report images
 reports/figures/*
 !reports/figures/.gitkeep
+# Regenerable report images
+reports/figures/*
+!reports/figures/.gitkeep
+!reports/figures/*.png
