@@ -2,6 +2,8 @@
 
 An evidence-based data analytics portfolio project investigating missed GP appointments (Did Not Attend / DNA) using publicly available, aggregated NHS England **Appointments in General Practice** data (`2026`).
 
+**Live Interactive Dashboard:** [Launch NHS GP Missed Appointments Dashboard (Streamlit Community Cloud)](https://nhs-primary-care-snubaqzxrptdirlzpadpsr.streamlit.app/)
+
 > **Scope & Honesty Guardrail:** This project analyses **public, aggregated monthly publication counts** — not patient-level records. Findings describe **observed patterns and associations only** (never causal proof and never individual-patient predictions). Raw NHS files in `data/raw/` are never modified or committed to Git.
 
 ---
@@ -121,7 +123,8 @@ Place the NHS England `Practice_Level_Crosstab_*_26.csv` files (`Jan, Feb, Apr, 
 - [x] 6-month one-at-a-time stability check (`Jan, Feb, Apr, Jun, Jul, Aug 2026`)
 - [x] 4 verified figures (`reports/figures/`) and 11 automated `pytest` checks (`tests/`)
 - [x] Final findings report (`reports/findings_report.md`) and polished `README.md`
-- [ ] Optional next step: Interactive Streamlit dashboard (`app.py`) or Power BI view
+- [x] Interactive Streamlit dashboard (`app.py`) deployed on [Streamlit Community Cloud](https://nhs-primary-care-snubaqzxrptdirlzpadpsr.streamlit.app/)
+- [ ] Optional next step: Power BI Desktop report (setup guide in `docs/POWERBI_DEPLOYMENT.md`)
 
 ---
 
