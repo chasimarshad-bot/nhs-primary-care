@@ -7,11 +7,17 @@
 
 ## 1. How AI Was Used (Human-in-the-Loop)
 
-AI assistance (Google Antigravity) was used under explicit standing instructions — `learning_style_and_master_reference.md` (local workspace instruction file kept outside this repository) and `docs/nhs_primary_care_project_harness.md` (project harness, copied from the local workspace into `docs/`) — to accelerate engineering and documentation while keeping all analytical decisions under human ownership:
+AI was used in this project deliberately, openly and in stages — to learn how it can speed up real work, and to document that learning honestly. The aim was to upskill myself, not to hand the analysis to a tool.
 
-- **Brainstorming & planning:** Initial multi-model brainstorming (ChatGPT, Claude, and Gemini) was used to frame the business question, define analytical limits, and identify the planned-followup / review-appointment confounder before hands-on execution in Google Antigravity.
-- **Assisted with:** Writing reproducible Python scripts (`src/`), SQL verification queries (`sql/`), automated `pytest` checks (`tests/`), static `matplotlib` figures (`reports/figures/`), interactive `st.echarts_chart` visuals built into Streamlit (`app.py`; `requirements.txt` pins only `streamlit==1.68.0` and `pandas==3.1.2`), and structured documentation (`docs/`, `reports/`, `README.md`).
-- **Human-approved decision gates:**
+**How the project started:** the first idea was a personal finance project, suggested by Muse. I took that same question to Claude — how can I learn on the job, and build something real for my portfolio that uses SQL, pandas and Python together? Claude suggested NHS waiting times, but I had already done a waiting-times project. I then worked with ChatGPT on the next step: how long-term and short-term appointments affect missed appointments at primary-care level. That became this project.
+
+**Stage 1 — framing, with Claude, Gemini and Muse:** I refined the business question and the overall organisation with Claude, Gemini and Muse. That is where the question, the scope rule (associations only, never causation, never individual predictions), and the planned-followup confounder were settled.
+
+**Stage 2 — August baseline, without Antigravity:** the August 2026 summary and the inspection notebook (`notebooks/01_inspect_aug_2026_crosstab.ipynb`) were done without Antigravity. Those August findings are the baseline everything else was checked against.
+
+**Stage 3 — harness, then coding, in Antigravity:** I created a harness with Gemini, Claude and Muse — a master reference (`learning_style_and_master_reference.md`, kept outside this repository) and a project-specific harness (`docs/nhs_primary_care_project_harness.md`) — and fed both to Antigravity as the reference to work from. Antigravity was then directed and prompted step by step. It did the coding — mainly the SQL verification (`sql/01_verify_booking_gap_dna.sql`) — plus the Python scripts (`src/`), pytest checks (`tests/`), figures and Streamlit visuals, and documentation. Every outcome was reviewed against the actual August summary and notebook findings before it was accepted.
+
+**Human-approved decision gates:**
   1. Locking the primary DNA metric (`DNA / (Attended + DNA)`, `4.42%`) and secondary context metric (`DNA / All`, `4.15%`).
   2. Approving exact cleaning rules only **after** a strictly read-only 14-column data-quality audit.
   3. Keeping scope strictly inside the primary business question (no unrequested Supplier/ICB/PCN sprawl).
